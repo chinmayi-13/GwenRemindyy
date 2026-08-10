@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GwenRemindyy — Your friendly reminder to drink, stretch &amp; rest</title>
+<meta name="description" content="GwenRemindyy sits quietly in your Mac menu bar and nudges you to drink water, rest your eyes, and stretch. Free, no account required.">
+<meta property="og:title" content="GwenRemindyy — Tiny reminders, right when you need them.">
+<meta property="og:description" content="A free menu bar app for Mac that nudges you to drink water, rest your eyes, and stretch. No accounts, no dashboards, no noise.">
+<meta property="og:image" content="https://gwenremindyy.vercel.app/app-preview.png">
+<meta property="og:url" content="https://gwenremindyy.vercel.app">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -40,7 +47,7 @@
   /* ---------- nav ---------- */
   header{
     display:flex; align-items:center; justify-content:space-between;
-    max-width:1100px; margin:0 auto; padding:28px 24px 0;
+    max-width:1320px; margin:0 auto; padding:28px 24px 0;
   }
   .brand{ display:flex; align-items:center; gap:10px; font-family:'Fraunces', serif; font-weight:600; font-size:19px; }
   .brand-mark{
@@ -57,12 +64,20 @@
     transition: transform .15s ease, opacity .15s ease;
   }
   .nav-cta:hover{ transform: translateY(-1px); opacity:.9; }
+  @media (max-width:640px){
+    .nav-links a.muted{ display:none; }
+  }
 
   /* ---------- hero ---------- */
   .hero{
-    max-width:1100px; margin:0 auto; padding: 64px 24px 0;
-    display:grid; grid-template-columns: 1.05fr 0.95fr; gap:40px; align-items:center;
-  }
+  max-width:1320px;
+  margin:0 auto;
+  padding:64px 24px 0;
+  display:grid;
+  grid-template-columns:0.95fr 1.05fr;
+  gap:24px;
+  align-items:center;
+}
   @media (max-width:900px){ .hero{ grid-template-columns:1fr; padding-top:44px; } }
 
   .badge-row{
@@ -106,6 +121,7 @@
   padding: 0;
   overflow: hidden;
   box-shadow: none;
+  aspect-ratio: 4 / 3;
 }
   .desk-menubar{
     display:flex; align-items:center; gap:8px;
@@ -165,7 +181,7 @@
   .why-list .yes{ color: var(--ink); font-weight:700; }
 
   /* ---------- features ---------- */
-  .features{ max-width:1100px; margin: 96px auto 0; padding: 0 24px; }
+  .features{ max-width:1320px; margin: 96px auto 0; padding: 0 24px; }
   .features-head{ text-align:center; margin-bottom:38px; }
   .features-head h2{ font-size: clamp(24px, 3.2vw, 30px); font-weight:600; margin-bottom:10px; }
   .features-head p{ color: var(--ink-soft); font-size:15px; font-weight:500; }
@@ -186,7 +202,7 @@
   .card p{ font-size:13.5px; color: var(--ink-soft); line-height:1.55; }
 
   /* ---------- how it works ---------- */
-  .how{ max-width:1100px; margin: 96px auto 0; padding: 0 24px; }
+  .how{ max-width:1320px; margin: 96px auto 0; padding: 0 24px; }
   .how-head{ text-align:center; margin-bottom:38px; }
   .how-head h2{ font-size: clamp(24px, 3.2vw, 30px); font-weight:600; margin-bottom:10px; }
   .how-head p{ color: var(--ink-soft); font-size:15px; }
@@ -202,7 +218,7 @@
 
   /* ---------- security note ---------- */
   .security-note{
-    max-width:1100px; margin: 28px auto 0; padding: 0 24px;
+    max-width:1320px; margin: 28px auto 0; padding: 0 24px;
   }
   .security-note .inner{
     background: var(--butter-tint); border:1px solid #F0DFA6; border-radius:16px;
@@ -234,7 +250,7 @@
   }
 
   /* ---------- final cta ---------- */
-  .final-cta{ max-width:1100px; margin: 96px auto 0; padding: 0 24px; }
+  .final-cta{ max-width:1320px; margin: 96px auto 0; padding: 0 24px; }
   .final-cta-inner{
     text-align:center; background: var(--ink); border-radius:22px; padding: 56px 24px; color:#fff;
   }
@@ -245,7 +261,7 @@
 
   /* ---------- footer ---------- */
   footer{
-    max-width:1100px; margin: 80px auto 0; padding: 26px 24px 44px;
+    max-width:1320px; margin: 80px auto 0; padding: 26px 24px 44px;
     display:flex; align-items:center; justify-content:space-between;
     border-top:1px solid var(--line); color: var(--ink-faint); font-size:13px; font-weight:600;
     flex-wrap:wrap; gap:12px;
@@ -260,6 +276,7 @@
   <div class="nav-links">
     <a class="muted" href="#how">How it works</a>
     <a class="muted" href="#video">Demo</a>
+    <a class="muted" href="https://github.com/chinmayi-13/GwenRemindyy" target="_blank" rel="noopener">GitHub ↗</a>
     <a class="nav-cta" href="#download">Download</a>
   </div>
 </header>
@@ -270,7 +287,10 @@
     <h1 class="display">Tiny reminders,<br>right when you <em>need</em> them.</h1>
     <p>GwenRemindyy sits quietly in your menu bar and nudges you to drink water, rest your eyes, and stretch — without accounts, dashboards, or noise.</p>
     <div class="cta-row">
-      <a class="btn-download" id="download" href="GwenRemindyy.dmg" download>↓ Download for Mac</a>
+      <a class="btn-download" id="download"
+   href="https://github.com/chinmayi-13/GwenRemindyy/releases/download/v1.0/GwenRemindyy.dmg">
+   ↓ Download for Mac
+</a>
       <span class="fine-print">Free<span class="sep">·</span>No account required</span>
     </div>
   </div>
@@ -278,10 +298,10 @@
   <div class="hero-visual">
   <div class="desk-frame">
     <img
-      src="app-preview.png"
-      alt="GwenRemindyy reminder notification"
-      style="width:100%; height:100%; object-fit:cover; display:block; border-radius:22px;"
-    >
+  src="app-preview.png"
+  alt="GwenRemindyy reminder notification"
+  style="width:100%; height:auto; display:block; border-radius:22px;"
+>
   </div>
 </div>
 
@@ -377,7 +397,7 @@
   Still have questions or running into an issue?
   <a
     href="https://www.linkedin.com/in/chinmayi-lanka-40a5b3343"
-    target="_blank"
+    target="_blank" rel="noopener"
     style="color: var(--pink-dark); font-weight: 700; text-decoration: underline;"
   >
     Feel free to reach out to me on LinkedIn ↗
@@ -403,7 +423,10 @@
   <div class="final-cta-inner">
     <h2 class="display">Ready for a tiny reminder buddy?</h2>
     <p>GwenRemindyy is free for Mac.</p>
-    <a class="btn-download" href="GwenRemindyy.dmg" download>↓ Download GwenRemindyy</a>
+    <a class="btn-download"
+   href="https://github.com/chinmayi-13/GwenRemindyy/releases/download/v1.0/GwenRemindyy.dmg">
+   ↓ Download GwenRemindyy
+</a>
     <div class="fine-print">No account<span class="sep">·</span>No subscription<span class="sep">·</span>No nonsense</div>
   </div>
 </section>
@@ -417,7 +440,7 @@
   <div>
   Free · macOS 12+
   <span class="sep">·</span>
-  <a href="https://www.linkedin.com/in/chinmayi-lanka-40a5b3343" target="_blank">LinkedIn ↗</a>
+  <a href="https://www.linkedin.com/in/chinmayi-lanka-40a5b3343" target="_blank" rel="noopener">LinkedIn ↗</a>
 </div>
 </footer>
 
